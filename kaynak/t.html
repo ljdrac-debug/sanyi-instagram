@@ -1,0 +1,44 @@
+<html><head><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:var(--h);overflow:hidden;background:#05050b;font-family:Montserrat;color:#fff;position:relative}
+canvas{position:absolute;inset:0}.l{position:absolute;left:70px;top:var(--lt);width:190px}
+.tag{position:absolute;right:70px;top:calc(var(--lt) + 28px);font-weight:700;font-size:24px;letter-spacing:5px}
+.tag b{color:#ff3b3b;margin-right:12px}
+h1{position:absolute;left:66px;top:var(--ht);font:900 88px/.97 Montserrat;letter-spacing:-3px;text-shadow:0 4px 40px #000a}
+.sub{position:absolute;left:70px;top:calc(var(--ht) + 192px);font-weight:700;font-size:34px;color:#ffc24a}
+.p{position:absolute;left:var(--pl);top:var(--pt);width:var(--pw);filter:brightness(1.22) contrast(1.04) drop-shadow(-7px -2px 14px #7a5cff88) drop-shadow(8px 0 14px #ff3b6a66)}
+.r{position:absolute;left:var(--pl);top:calc(var(--pt) + var(--pw)*1.318);width:var(--pw);transform:scaleY(-1);opacity:.3;filter:blur(5px);-webkit-mask-image:linear-gradient(0deg,#000,transparent 28%)}
+.m{position:absolute;left:70px;right:70px;bottom:var(--mb);display:flex;align-items:baseline;gap:18px;font-weight:900;font-size:74px;letter-spacing:-2px;white-space:nowrap;text-shadow:0 2px 24px #000}
+.m i{font-style:normal;color:#0c0714;-webkit-text-stroke:5px #fff;paint-order:stroke fill;letter-spacing:1px;text-shadow:none}
+.m small{margin-left:auto;font-weight:700;font-size:30px;letter-spacing:1px}
+.c{position:absolute;left:70px;right:70px;bottom:calc(var(--mb) - 146px);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.c div{background:#0b0b16d9;border:1.5px solid #ffffff3d;border-top:4px solid #ff3b3b;border-radius:10px;padding:16px 0 14px;text-align:center;font-weight:800;font-size:40px}
+.c span{display:block;font-weight:600;font-size:21px;color:#d0d0e0;margin-top:3px}
+.w{position:absolute;left:0;right:0;bottom:var(--wb);text-align:center;font-weight:600;font-size:27px;letter-spacing:1px}
+</style></head><body><canvas id=c></canvas><img class=r src=prod.png><img class=p src=prod.png><img class=l src=lg.png>
+<div class=tag><b>—</b>BEAM</div><h1>SAHNEDE<br>KASIRGA.</h1><div class=sub>IP65 · 2° ışın</div>
+<div class=m>BEAM <i>312F</i><small>SPL-LED-312F</small></div>
+<div class=c><div>150 W<span>Güç</span></div><div>IP65<span>Koruma</span></div><div>2°<span>Işın açısı</span></div><div>19/22<span>DMX kanal</span></div></div>
+<div class=w>www.sanyilights.com.tr</div>
+<script>
+const q=new URLSearchParams(location.search),S=q.has('s');const H=S?1920:1350;
+const v=S?{h:1920,lt:250,ht:400,pl:255,pt:655,pw:570,mb:440,wb:238}:{h:1350,lt:56,ht:196,pl:478,pt:285,pw:545,mb:250,wb:44};
+for(const k in v)document.body.style.setProperty('--'+k,v[k]+'px');
+c.width=1080;c.height=H;const x=c.getContext('2d');let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const fl=v.pt+v.pw*1.318-55;
+let g=x.createLinearGradient(0,0,0,fl);g.addColorStop(0,'#090716');g.addColorStop(1,'#1c0c3a');x.fillStyle=g;x.fillRect(0,0,1080,fl);
+g=x.createLinearGradient(0,fl,0,H);g.addColorStop(0,'#2a0c30');g.addColorStop(.35,'#0b0613');g.addColorStop(1,'#040408');x.fillStyle=g;x.fillRect(0,fl,1080,H-fl);
+x.globalCompositeOperation='lighter';
+function blob(a,b,r,col,o){let g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,`rgba(${col},${o})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r)}
+function beam(a,b,ang,len,w0,w1,col,o){for(const[k,bl]of[[1,16],[.45,6]]){x.save();x.translate(a,b);x.rotate(ang);x.filter=`blur(${bl}px)`;let g=x.createLinearGradient(0,0,0,len);g.addColorStop(0,`rgba(${col},${o})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.beginPath();x.moveTo(-w0*k,0);x.lineTo(w0*k,0);x.lineTo(w1*k,len);x.lineTo(-w1*k,len);x.fill();x.restore()}}
+const C=['80,110,255','190,60,255','255,50,120','40,200,255'];
+const ty=S?120:20;
+for(let i=0;i<9;i++){const a=60+i*120;beam(a,ty,(i-4)*-.11+(i%2?.22:-.22),fl*1.05,5,48,C[i%4],.38);blob(a,ty,46,C[i%4],.8);blob(a,ty,14,'255,255,255',.9)}
+for(let i=0;i<40;i++)blob(R()*1080,fl*(.45+R()*.6),140+R()*220,C[i%4],.045);
+const cx=v.pl+v.pw*.31,cy=v.pt+v.pw*.24;
+blob(cx,cy,v.pw*.75,'150,90,255',.42);
+for(let i=0;i<12;i++){x.save();x.translate(0,fl);x.scale(1,.16);blob(60+i*90,60+R()*300,150,C[i%4],.32);x.restore()}
+x.filter='blur(7px)';x.fillStyle='rgba(255,40,50,.9)';x.fillRect(0,fl-5,1080,10);x.filter='none';x.fillStyle='#ff6a6a';x.fillRect(0,fl-1,1080,3);
+x.globalCompositeOperation='source-over';
+x.save();x.translate(200,v.ht+110);x.scale(1,.55);g=x.createRadialGradient(0,0,0,0,0,560);g.addColorStop(0,'rgba(4,4,12,.7)');g.addColorStop(1,'rgba(4,4,12,0)');x.fillStyle=g;x.fillRect(-560,-560,1120,1120);x.restore();
+g=x.createLinearGradient(0,H-v.mb-160,0,H-v.mb+40);g.addColorStop(0,'rgba(4,4,10,0)');g.addColorStop(1,'rgba(4,4,10,.85)');x.fillStyle=g;x.fillRect(0,H-v.mb-160,1080,v.mb+160);
+</script></body></html>
